@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#4fb3e8">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-title" content="매물노트">
+<title>매물 체크 노트</title>
+<meta name="claude:search" content="방을 보러 다니며 오피스텔·빌라 매물마다 면적, 방향, 층, 보증금·월세·관리비와 방 상태를 기록하고 나란히 비교하는 모바일 체크리스트 앱. 등기부등본, 건축물대장, 집주인 확인, 보증보험, 다가구 선순위 보증금 등 전세사기 예방 체크리스트와 깡통전세 위험 계산기가 들어 있다. 매물별 사진, 지도 핀, 아래쪽 탭바와 접히는 체크리스트로 된 휴대폰 화면이며 JSON·CSV로 내보낼 수 있다. 부동산 임장 노트, 방 구하기 체크리스트라고도 부른다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--soft:light-dark(#eef6fc,#12233a);--line:light-dark(#d6e3ee,#24384f);--ink:light-dark(#10223a,#e8eff7);--mute:light-dark(#5a6b80,#9db0c6);--sky:#4fb3e8;--skyd:light-dark(#1f7fc0,#6cc3f0);--acc:#ff7a1a;--bad:light-dark(#c62828,#ff6b6b);--warn:light-dark(#b85c00,#ffa24d);--ok:light-dark(#1567a8,#6cc3f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--skyd)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.band{background:var(--sky);color:#0b1a2e;padding:calc(env(safe-area-inset-top) + 14px) 16px 16px}
+.band .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.band h1{font-size:26px;line-height:1.1;margin:0;font-weight:750;flex:1}
+.band .sub{font-size:14px;opacity:.8;margin:2px 0 0}
+.ib{border:0;background:rgba(255,255,255,.55);color:#0b1a2e;border-radius:12px;min-height:44px;min-width:44px;padding:0 12px;font-weight:650;font-size:15px;cursor:pointer}
+.ib:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bottom) + 90px)}
+.stat{font-size:13px;color:var(--mute);margin:0 0 10px;display:flex;gap:6px;flex-wrap:wrap}
+.stat b{font-weight:600;color:var(--ink)}
+</style>
+<div id="app"><div class="band"><div class="in"><div><h1>매물 체크 노트</h1><p class="sub">불러오는 중…</p></div></div></div></div>
+
+<style>
+.card{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 10px;cursor:pointer}
+.card h3{margin:0;font-size:18px;line-height:1.25;display:flex;gap:8px;align-items:center}
+.card .tag{font-size:12px;font-weight:700;background:var(--soft);color:var(--skyd);border-radius:6px;padding:2px 7px}
+.card .money{font-size:20px;font-weight:750;margin:6px 0 2px;letter-spacing:-.01em}
+.card .meta{font-size:14px;color:var(--mute)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.bd{font-size:13px;font-weight:650;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--ink)}
+.bd.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.bd.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.bd.bad{background:var(--bad);color:#fff}
+.bd.todo{background:var(--soft);color:var(--mute)}
+.big{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:54px;border:0;border-radius:16px;background:var(--acc);color:#fff;font-size:18px;font-weight:750;cursor:pointer;margin:0 0 12px}
+.row2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.card .cthumb{float:right;width:76px;height:76px;border-radius:12px;object-fit:cover;margin:0 0 6px 10px;background:var(--soft)}
+img[data-thumb]:not([src]){visibility:hidden}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ph{border:0;padding:0;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--soft);cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.viewer{position:fixed;inset:0;background:#000;z-index:15;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.viewer img{flex:1;min-height:0;width:100%;object-fit:contain}
+.vbar{display:flex;gap:6px;padding:10px 10px calc(env(safe-area-inset-bottom) + 10px);align-items:center}
+.vbar button{flex:1;min-height:46px;border:0;border-radius:12px;background:#24384f;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.vbar span{color:#fff;font-size:14px;white-space:nowrap}
+.bigmap{height:calc(100dvh - 200px);min-height:360px;background:var(--soft)}
+.pin b{display:grid;place-items:center;width:32px;height:32px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#ff7a1a;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pin b span{transform:rotate(45deg);color:#fff;font:700 14px/1 sans-serif}
+.pin.bad b{background:#c62828}.pin.ok b{background:#1567a8}.pin.warn b{background:#d97400}
+.pop{font:14px/1.5 "Pretendard Variable",-apple-system,sans-serif;min-width:150px}.pop .bd{display:inline-block;margin:4px 0}
+.ib2{display:block;width:100%;margin-top:6px;min-height:40px;border:0;border-radius:10px;background:#10223a;color:#fff;font-weight:700;cursor:pointer}
+.picker{position:fixed;inset:0;z-index:25;background:var(--bg);display:flex;flex-direction:column}
+.pk-top{display:flex;gap:6px;padding:calc(env(safe-area-inset-top) + 10px) 10px 10px}
+.pk-top button,.pk-bar button{border:0;border-radius:12px;background:var(--soft);font-weight:700;font-size:15px;min-height:48px;cursor:pointer;padding:0 12px}
+.pk-bar .pri,.pk-top button{background:var(--ink);color:var(--bg)}
+.pk-top input{flex:1}.pk-top button,.pk-bar button{white-space:nowrap;flex:none}
+.pk-mw{flex:1;position:relative;min-height:0}.pk-map{position:absolute;inset:0}
+.cross{position:absolute;left:50%;top:50%;margin:-34px 0 0 -16px;z-index:500;pointer-events:none}
+.pk-tip{position:absolute;left:10px;right:10px;top:10px;z-index:500;background:var(--bg);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mute);box-shadow:0 1px 4px rgba(0,0,0,.2);pointer-events:none}
+.pk-bar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:10px 10px calc(env(safe-area-inset-bottom) + 10px)}
+.btn2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}.btn2 .btn{margin:0}
+.dw{padding-bottom:calc(env(safe-area-inset-bottom) + 160px)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding:4px 4px env(safe-area-inset-bottom)}
+.tabbar button{position:relative;border:0;background:none;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);font-size:12px;font-weight:650;cursor:pointer;border-radius:12px}
+.tabbar button[aria-pressed=true]{color:var(--ink);background:var(--soft)}
+.tabbar button[aria-pressed=true] svg{color:var(--skyd)}
+.tabbar small{white-space:nowrap;position:absolute;top:3px;left:calc(50% + 8px);font-size:10px;font-weight:750;line-height:1;background:var(--acc);color:#fff;border-radius:99px;padding:3px 5px}
+.tabbar small:empty{display:none}
+.fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 78px);z-index:11;width:60px;height:60px;border-radius:50%;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(255,122,26,.45);cursor:pointer}
+.fab svg{width:28px;height:28px}
+.blk{margin:0 0 22px}
+.blk h2{font-size:20px;line-height:1.2;margin:0 0 10px;font-weight:750}
+.blk h2 small,.lbl small{font-size:13px;font-weight:500;color:var(--mute);margin-left:4px}
+.lbl{font-size:13px;font-weight:650;color:var(--mute);margin:2px 0 6px}
+.blk textarea{margin-top:4px}
+.pinrow{display:grid;grid-template-columns:1.2fr 1fr;gap:8px}.pinrow .btn{margin:0;gap:6px;font-size:15px}
+.pinst{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);margin:8px 2px 12px}
+.pinst a{font-weight:650}
+.fl{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 4px}
+.agebox{min-height:46px;border-radius:12px;background:var(--soft);display:flex;align-items:center;padding:0 12px}.agebox b{font-size:18px}
+.badtxt{color:var(--bad)}
+.cr{display:inline-block;font-size:11px;font-weight:750;color:#fff;background:var(--acc);border-radius:5px;padding:1px 5px;margin-right:6px;vertical-align:2px}
+.acc{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden;background:var(--bg)}
+.acc>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 14px;font-size:17px;font-weight:700;cursor:pointer;background:var(--soft)}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary span{flex:1}
+.acc>summary small{font-size:13px;font-weight:650;color:var(--mute)}
+.acc>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translateY(-3px);flex:none}
+.acc[open]>summary::after{transform:rotate(225deg) translateY(-2px)}
+.accb{padding:6px 0 4px}
+.accb>.hint,.accb>.f,.accb>.calc,.accb>.na-note{margin-left:14px;margin-right:14px}
+.accb>.na-note{margin:6px 14px;border-radius:8px}
+.allok{display:block;margin:6px 14px 8px auto;border:1px solid var(--ok);color:var(--ok);background:none;border-radius:999px;min-height:40px;padding:0 16px;font-weight:700;font-size:14px;cursor:pointer}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.rw .t{font-size:15px;font-weight:600;line-height:1.35}
+.rw .how{font-size:13px;color:var(--mute);line-height:1.45;margin-top:2px}
+.rw .tri{margin:0;grid-template-columns:repeat(3,50px);gap:4px}
+.rw .tri button{min-height:44px;font-size:13px;padding:0;color:var(--ink)}
+.rw.st{grid-template-columns:minmax(0,1fr)}
+.rw.st .tri{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:2px}
+.calc{padding:8px 0 4px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.sec{border:1px solid var(--line);background:var(--soft);border-radius:14px;min-height:48px;font-weight:650;font-size:15px;cursor:pointer;padding:6px}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:22px 16px;text-align:center;color:var(--mute)}
+.empty b{color:var(--ink);display:block;font-size:17px;margin-bottom:4px}
+</style>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 14px}
+.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:12px;padding:4px}
+.tabs button{border:0;background:none;border-radius:9px;min-height:40px;font-size:15px;font-weight:650;color:var(--mute);cursor:pointer;padding:0 4px}
+.tabs button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.tabs button small{display:block;font-size:11px;font-weight:600;line-height:1;margin-top:-2px}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend,.h2{font-size:19px;font-weight:750;margin:0 0 8px;padding:0}
+.h2 small,legend small{font-size:13px;font-weight:500;color:var(--mute);margin-left:6px}
+label.f{display:block;margin:0 0 10px}
+label.f>span{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 4px}
+.in2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.in3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}
+input[type=text],input[type=number],input[type=tel],input[type=date],input[type=datetime-local],select,textarea{width:100%;font-size:16px;min-height:46px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;-webkit-appearance:none;appearance:none}
+input[type=date],input[type=datetime-local]{display:block}
+textarea{min-height:90px;resize:vertical}
+.unit{position:relative}.unit input{padding-right:44px}.unit i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:14px;color:var(--mute);pointer-events:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:999px;min-height:40px;padding:0 14px;font-size:15px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:650}
+.out{background:var(--soft);border-radius:14px;padding:12px 14px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
+.out b{font-size:22px;font-weight:750}
+.out span{font-size:13px;color:var(--mute)}
+.roomrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto minmax(0,1fr) auto;gap:6px;align-items:center;margin:0 0 8px}
+.roomrow em{font-style:normal;color:var(--mute)}
+.x{border:0;background:var(--soft);border-radius:10px;min-width:44px;min-height:44px;font-size:18px;cursor:pointer;color:var(--mute)}
+.add{border:1px dashed var(--line);background:none;border-radius:12px;min-height:44px;width:100%;font-weight:650;color:var(--skyd);cursor:pointer;margin:0 0 12px}
+.hint{font-size:13px;color:var(--mute);margin:-4px 0 12px}
+.stars{display:flex;gap:4px}.stars button{border:0;background:none;font-size:32px;line-height:1;min-width:44px;min-height:44px;color:var(--line);cursor:pointer}.stars button.on{color:var(--acc)}
+</style>
+
+<style>
+.ck{border:1px solid var(--line);border-radius:14px;margin:0 0 12px;overflow:hidden}
+.ck>h3{margin:0;padding:12px 14px;font-size:16px;background:var(--soft);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ck>h3 small{font-size:13px;color:var(--mute);font-weight:600;white-space:nowrap}
+.ck .na-note{padding:8px 14px;font-size:13px;color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent)}
+.it{padding:10px 14px;border-top:1px solid var(--line)}
+.it:first-of-type{border-top:0}
+.it .t{font-size:15px;font-weight:600;line-height:1.35}
+.it .t .cr{display:inline-block;font-size:11px;font-weight:750;color:#fff;background:var(--acc);border-radius:5px;padding:1px 5px;margin-right:6px;vertical-align:2px}
+.it .how{font-size:13px;color:var(--mute);margin:4px 0 0;line-height:1.45}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.tri button{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:40px;font-size:14px;font-weight:600;cursor:pointer;color:var(--mute)}
+.tri button[aria-pressed=true][data-v=g],.tri button[aria-pressed=true][data-v=ok]{background:var(--ok);border-color:var(--ok);color:#fff}
+.tri button[aria-pressed=true][data-v=m],.tri button[aria-pressed=true][data-v=na]{background:var(--mute);border-color:var(--mute);color:var(--bg)}
+.tri button[aria-pressed=true][data-v=b],.tri button[aria-pressed=true][data-v=risk]{background:var(--bad);border-color:var(--bad);color:#fff}
+.verdict{border-radius:16px;padding:14px;margin:0 0 14px;background:var(--soft)}
+.verdict b{display:block;font-size:22px;line-height:1.2}
+.verdict p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.verdict.bad{background:var(--bad);color:#fff}.verdict.bad p{color:#fff;opacity:.9}
+.verdict.warn{background:color-mix(in srgb,var(--warn) 18%,transparent)}.verdict.warn b{color:var(--warn)}
+.verdict.ok{background:color-mix(in srgb,var(--ok) 15%,transparent)}.verdict.ok b{color:var(--ok)}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 2px}
+.meter i{display:block;height:100%;background:var(--ok)}
+.calc .res{font-size:14px;margin:0 0 6px;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.calc .res b{font-size:18px}
+.calc .res.bad{background:color-mix(in srgb,var(--bad) 14%,transparent)}.calc .res.bad b{color:var(--bad)}
+.calc .res.warn{background:color-mix(in srgb,var(--warn) 16%,transparent)}.calc .res.warn b{color:var(--warn)}
+.calc .res.ok b{color:var(--ok)}
+</style>
+
+<style>
+table.cmp{border-collapse:separate;border-spacing:0;font-size:14px;width:max-content;min-width:100%}
+.cmp th,.cmp td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;max-width:180px}
+.cmp thead th{font-size:15px;background:var(--soft);position:sticky;top:0}
+.cmp th:first-child{position:sticky;left:0;background:var(--bg);z-index:1;font-size:13px;color:var(--mute);font-weight:650;min-width:96px;max-width:110px}
+.cmp thead th:first-child{background:var(--soft);z-index:2}
+.cmp td.best{color:var(--acc);font-weight:750}
+.cmp tr.grp th{background:var(--ink);color:var(--bg);font-size:13px}
+.guide h2{font-size:21px;margin:22px 0 8px}
+.guide ol,.guide ul{padding-left:20px;margin:0 0 10px}.guide li{margin:0 0 6px}
+.steps{display:grid;gap:8px;margin:0 0 12px}
+.steps div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:var(--soft);border-radius:12px;padding:10px 12px}
+.steps div>b{width:30px;height:30px;border-radius:50%;background:var(--sky);color:#0b1a2e;display:grid;place-items:center;font-size:15px}
+.steps p{margin:0;font-size:14px}.steps p strong{display:block;font-size:15px}
+.modal{position:fixed;inset:0;background:rgba(5,12,24,.55);display:grid;place-items:center;padding:20px;z-index:20}
+.modal>div{background:var(--bg);border-radius:18px;padding:18px;max-width:380px;width:100%}
+.modal h3{margin:0 0 6px}.modal p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.mb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mb button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-weight:700;cursor:pointer}
+.mb .danger{background:var(--bad);color:#fff;border-color:var(--bad)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--soft);font-weight:700;font-size:16px;cursor:pointer;margin:0 0 8px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:30;max-width:90vw}
+.delb{border:0;background:none;color:var(--bad);font-weight:650;min-height:44px;padding:0 4px;cursor:pointer;margin-top:8px}
+</style>
+
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+<input type="file" id="photoIn" accept="image/*" multiple hidden>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v??'').replace(/,/g,''));return isFinite(n)?n:null};
+const KEY='roomcheck.v1';
+
+/* ---------- 체크리스트 정의 ---------- */
+const HTYPES=['오피스텔','다세대(빌라)','다가구','연립','도시형생활주택','기타'];
+const DEALS=['월세','반전세','전세'];
+const LAYOUTS=['원룸','분리형 원룸','1.5룸','투룸','쓰리룸+'];
+const DIRS=['남','남동','남서','동','서','북동','북서','북'];
+const FLOORT=['일반','반지하','옥탑','필로티 위 2층','1층'];
+const PARK=['불가','가능','유료'];
+const FEEINC=['수도','인터넷','TV','전기','가스','청소','주차'];
+const OPTS=['에어컨','냉장고','세탁기','건조기','전자레인지','인덕션','가스레인지','침대','책상','옷장','신발장','TV','비데','블라인드'];
+
+const COND=[
+ ['채광·환기·조망',[['sun','햇빛이 잘 드는가','낮 시간 기준. 커튼을 걷고 불을 끈 채로 밝기 확인'],['win','창문 크기·개수'],['wind','맞통풍 가능 (창이 두 면 이상)'],['view','앞 건물과 거리·사생활 보호','창문을 열어 맞은편 창이 바로 보이는지']]],
+ ['화장실',[['b_press','수압','세면대와 샤워기를 동시에 틀어 보기'],['b_hot','온수가 나오기까지 시간','30초 이상 걸리면 겨울에 불편'],['b_drain','배수 속도','세면대·샤워 바닥에 물을 받아 빠지는 속도 확인'],['b_toilet','변기 물 내림·흔들림'],['b_mold','실리콘·줄눈 곰팡이'],['b_fan','환풍기 작동 / 창문 유무'],['b_smell','하수구 냄새'],['b_tile','타일 깨짐·들뜸']]],
+ ['주방',[['k_press','싱크대 수압·배수'],['k_fire','가스레인지·인덕션 작동'],['k_hood','후드 작동'],['k_store','수납공간'],['k_fridge','냉장고 놓을 자리 크기']]],
+ ['누수·결로·곰팡이',[['l_ceil','천장 얼룩·물 자국'],['l_corner','벽 모서리·창틀 곰팡이','북쪽 벽, 외벽과 닿는 모서리를 특히 확인'],['l_closet','붙박이장 안쪽·뒷벽','가구 뒤를 열어 보기'],['l_paper','벽지 들뜸·급하게 새로 한 도배','부분 도배는 곰팡이를 가린 흔적일 수 있음'],['l_veranda','베란다·외벽 결로']]],
+ ['난방·단열·창호',[['h_boiler','보일러 종류·연식','개별/중앙 난방, 보일러 제조연도 스티커 확인'],['h_floor','바닥 난방이 고르게 되는가','가능하면 직접 켜 보기'],['h_window','이중창·샷시 상태'],['h_draft','외풍','창틀·현관문 틈에 손을 대 보기. 겨울이라 확인하기 좋은 시기']]],
+ ['소음',[['n_road','도로·상가·유흥 소음'],['n_wall','벽간·층간 소음','벽을 두드려 울림 확인, 옆집 생활 소리 들리는지'],['n_spot','엘리베이터·계단·쓰레기장 바로 옆인지']]],
+ ['전기·통신',[['e_outlet','콘센트 개수·위치'],['e_signal','휴대폰 신호'],['e_net','인터넷 설치 가능·관리비 포함 여부'],['e_light','조명 작동']]],
+ ['보안',[['s_door','공동현관 잠금'],['s_lock','도어락 상태'],['s_cctv','CCTV (입구·주차장)'],['s_bar','방범창 (저층)'],['s_parcel','택배 보관 장소'],['s_night','밤길 밝기·골목 분위기','가능하면 밤에 한 번 더 가 보기']]],
+ ['건물 관리',[['m_clean','복도·계단 청결'],['m_trash','분리수거 장소'],['m_bug','벌레 흔적','싱크대 아래, 바퀴벌레 약이 놓인 자리'],['m_park','주차'],['m_elev','엘리베이터']]],
+ ['주변',[['a_store','편의점·마트'],['a_trans','역·버스 접근'],['a_hill','경사·언덕'],['a_life','병원·약국·세탁소']]]
+];
+
+/* [key, 제목, 확인 방법, 필수(1)] */
+const SAFE=[
+ {t:'부동산·중개사',items:[
+  ['agent_reg','등록된 중개사무소·공인중개사인지','국가공간정보포털(브이월드) 부동산중개업 조회에서 사무소명과 대표자를 확인. 사무소에 등록증·자격증이 걸려 있는지 보기',1],
+  ['agent_ins','공제증서(손해배상 보증) 사본 받기','계약할 때 함께 받기',0],
+  ['agent_flag','과한 혜택 제안이 없음','이사비·대출이자 지원, "보증금 일부 돌려드림", 시세보다 비싼 전세를 서두르게 하는 경우는 무자본 갭투자·동시진행 의심 신호',0]]},
+ {t:'등기부등본 (직접 발급)',items:[
+  ['reg_self','등기부를 내가 직접 발급해 확인','인터넷등기소에서 열람. "말소사항 포함", "공동담보목록 포함"으로 발급. 중개사가 준 출력본만 믿지 않기',1],
+  ['reg_addr','표제부 주소·동·호수가 계약할 집과 일치','현관 호수와 등기·건축물대장 호수가 다른 빌라가 있음',1],
+  ['reg_owner','갑구 소유자 = 계약 상대','신분증 이름·생년월일과 대조',1],
+  ['reg_seize','갑구에 압류·가압류·가처분·가등기·경매개시결정 없음','하나라도 있으면 계약하지 않기',1],
+  ['reg_trust','신탁등기 없음','신탁된 집은 소유자가 신탁사. 꼭 해야 한다면 신탁원부와 신탁사 동의서가 필요하지만 피하는 것이 안전',1],
+  ['reg_lien','을구 근저당 채권최고액 확인 → 아래 계산기에 입력','채권최고액은 보통 실제 대출의 120~130%. 여러 건이면 모두 더하기',1],
+  ['reg_lease','임차권등기·전세권 이력 없음','임차권등기는 이전 세입자가 보증금을 못 돌려받았다는 신호. 말소사항까지 확인',1],
+  ['reg_recent','최근 소유권 이전 이력 점검','매매 직후 바로 전세, 신축 직후 다른 사람에게 넘어간 경우는 동시진행 갭투자 의심',0],
+  ['reg_hist','말소사항의 과거 압류·경매·잦은 근저당','지금은 지워졌어도 집주인 자금 사정의 단서',0],
+  ['reg_joint','공동담보목록 확인','다른 부동산과 함께 묶인 담보면 다른 건물 문제로 같이 경매될 수 있음',0],
+  ['reg_again','계약 당일·잔금 직전에 다시 발급','그 사이에 근저당·압류가 새로 생기는 경우가 많음',1]]},
+ {t:'건축물대장 · 건물 용도',items:[
+  ['bld_ok','위반건축물 표시 없음','정부24에서 무료 발급. "위반건축물"이면 보증보험·전세대출이 거절될 수 있음',1],
+  ['bld_use','용도가 주거용','근린생활시설을 주거로 고친 "근생빌라"는 보증보험·대출이 안 되는 경우가 많음',1],
+  ['bld_kind','다세대인지 다가구인지 확인','다세대는 호실마다 등기가 따로, 다가구는 건물 전체가 등기 하나 → 다가구면 아래 다가구 항목 필수',1],
+  ['bld_land','대지권 등기 여부 (다세대·오피스텔)','등기부 표제부의 "대지권의 표시" 확인. 대지권 미등기는 경매 때 불리',0],
+  ['bld_area','전용면적·호수가 대장과 일치','방 쪼개기 등 불법 개조 여부',0]]},
+ {t:'집주인(임대인)',items:[
+  ['ll_id','신분증 진위 확인','정부24 또는 ARS 1382 주민등록증 진위확인',1],
+  ['ll_agent','대리인이면 위임장·인감증명서 + 집주인과 직접 통화','가능하면 집주인 본인과 계약. 영상통화로 얼굴·신분증 확인',1],
+  ['ll_coown','공동명의면 전원 동의·서명','',0],
+  ['ll_tax','국세·지방세 납세증명서 확인 (체납 없음)','주택임대차보호법 제3조의7: 계약할 때 임대인이 보여 줘야 하는 서류. 거부하면 계약하지 않기',1],
+  ['ll_info','확정일자 부여현황·선순위 보증금 정보 확인','같은 조항. 주민센터 임대차 정보제공 요청으로 열람 (계약 전에는 임대인 동의 필요)',1],
+  ['ll_hug','안심전세앱에서 임대인 조회','HUG 안심전세앱: 임대인 동의를 받아 보증사고 이력·악성임대인 여부 등 확인, 시세 조회도 가능',1],
+  ['ll_multi','집주인 보유 주택·다른 건물 상황 점검','남의 재산을 직접 조회할 합법적 방법은 제한적. 안심전세앱 조회, 공동담보목록, 렌트홈(등록임대사업자 여부)으로 확인하고, 집주인 답변은 문자·특약으로 남기기',0],
+  ['ll_bank','보증금은 등기부상 소유자 본인 계좌로만','가계약금 포함. 대리인·중개사·제3자 계좌로 보내지 않기',1]]},
+ {t:'시세 · 보증금 안전도',calc:1,items:[
+  ['mk_price','매매 시세 확인','국토부 실거래가, KB부동산, 공시가격알리미. 빌라는 거래가 적어 여러 곳을 교차 확인',1],
+  ['mk_ratio','깡통 위험도 80% 미만 (위 계산기)','(선순위 채권 + 선순위 보증금 + 내 보증금) ÷ 매매 시세. 70% 이하가 안전권',1],
+  ['mk_small','소액임차인 최우선변제 해당 여부 확인','계산기 결과 참고. 기준은 계약일이 아니라 선순위 담보 설정일의 시행령',0]]},
+ {t:'전입 · 보증보험 · 대출',items:[
+  ['mv_ok','전입신고 가능 확인','오피스텔은 집주인이 업무용으로 신고해 전입을 꺼리는 경우가 있음 → "전입신고·주거용 사용 가능" 특약',1],
+  ['mv_now','현재 전입세대 확인','주민센터 전입세대 열람(계약서 지참 또는 임대인 동의). 집주인·이전 세입자 전입이 남아 있으면 문제',1],
+  ['ins_ok','보증보험 가입 가능 사전 확인','계약 전 HUG·HF·SGI 또는 은행·중개사를 통해 확인. 빌라·다세대는 공시가격 × 126% 이내여야 HUG 가입 가능 (선순위 채권 포함)',1],
+  ['loan_ok','전세대출을 쓴다면 은행 사전 확인','대출 불가 시 계약 무효 특약',0],
+  ['rent_reg','등록임대사업자 매물이면 임대보증금보증 가입 여부','렌트홈에서 확인. 등록임대사업자는 가입 의무',0]]},
+ {t:'다가구 추가 확인',only:'다가구',items:[
+  ['mg_prior','건물 전체 선순위 보증금 합계 파악','확정일자 부여현황 + 전입세대 열람으로 세대 수·보증금 확인. 중개대상물 확인·설명서에 다른 세입자 보증금을 적어 달라고 요구',1],
+  ['mg_total','근저당 + 선순위 보증금 + 내 보증금 ≤ 건물 시세 70%','위 계산기의 "선순위 임차보증금" 칸에 합계 입력',1],
+  ['mg_order','경매 시 내 앞 순위 인원·금액 확인','',0],
+  ['mg_small','소액임차인 수 확인','최우선변제금은 낙찰가의 절반 안에서 나눠 받음. 소액 세입자가 많으면 실제로 받는 금액이 줄어듦',0]]},
+ {t:'계약서 · 특약',items:[
+  ['ct_form','표준 주택임대차계약서 사용','',0],
+  ['ct_explain','중개대상물 확인·설명서 받기','선순위 권리, 다가구 선순위 보증금 기재 확인',1],
+  ['sp_keep','특약: 잔금일 다음 날까지 근저당 등 권리 설정 금지','"위반 시 계약 해제 및 손해배상" 포함',1],
+  ['sp_ins','특약: 보증보험 가입 불가 시 계약 무효, 계약금 전액 반환','',1],
+  ['sp_lien','특약: 기존 근저당은 잔금으로 상환·말소','은행 동행 또는 상환 영수증·말소 접수증 확인 후 잔금',0],
+  ['sp_sale','특약: 집을 팔면 미리 알리고, 세입자는 해지 가능','',0],
+  ['sp_tax','특약: 계약 후 체납 발견 시 해제·보증금 반환','',0],
+  ['sp_move','특약: 전입신고·확정일자 가능 보장','오피스텔은 특히 필수',0]]},
+ {t:'잔금 · 입주 후',items:[
+  ['af_same','잔금 당일 등기부 재확인 → 송금 → 바로 전입신고 + 확정일자','대항력은 전입 다음 날 0시에 생김. 잔금·이사·전입을 같은 날에',1],
+  ['af_report','임대차 신고 (30일 이내)','신고하면 확정일자가 함께 부여됨',0],
+  ['af_ins','보증보험 가입 신청 완료','계약기간 절반이 지나기 전까지. 되도록 입주 직후',1],
+  ['af_keep','계약서 원본·영수증 보관, 주소 옮기지 않기','중간에 전출하면 대항력을 잃음',0],
+  ['af_photo','입주 시 하자 사진 남기기','퇴거 때 원상복구 분쟁 대비',0]]}
+];
+
+/* ---------- 저장소 ---------- */
+let S={items:{}};
+try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.items)S=p}}catch(e){}
+let localOK=true,cloud='wait',cloudAt=null;
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S));localOK=true}catch(e){localOK=false}status()}
+const list=()=>Object.values(S.items).filter(x=>!x.deleted).sort((a,b)=>a.createdAt-b.createdAt);
+let V={view:'home',id:null,tab:'basic'};
+const cur=()=>V.id&&S.items[V.id]&&!S.items[V.id].deleted?S.items[V.id]:null;
+function touch(it){it.updatedAt=Date.now();saveLocal();queuePush(it.id)}
+
+/* ---------- 계산 ---------- */
+const PY=3.305785;
+function areaOf(it){let m=0;for(const r of it.rooms||[]){const w=num(r.w),h=num(r.h);if(w&&h)m+=w*h}return m}
+function bestArea(it){const a=num(it.area);return a||areaOf(it)}
+function man(n){if(n==null)return '-';const s=n<0?'-':'';n=Math.abs(Math.round(n));if(n>=10000){const e=Math.floor(n/10000),r=n%10000;return s+e+'억'+(r?' '+r.toLocaleString()+'만':'')}return s+n.toLocaleString()+'만'}
+function condStat(it){let g=0,m=0,b=0;for(const v of Object.values(it.cond||{})){if(v==='g')g++;else if(v==='m')m++;else if(v==='b')b++}const n=g+m+b;return{g,m,b,n,score:n?Math.round((g+m*.5)/n*100):null}}
+const totalCond=COND.reduce((s,c)=>s+c[1].length,0);
+function applies(sec,it){return !sec.only||it.htype===sec.only}
+function calcOf(it){
+ const c=it.calc||{},mkt=num(c.mkt),pub=num(c.pub),lien=num(c.lien)||0,prior=num(c.prior)||0,dep=num(it.dep)||0;
+ const ratio=mkt?(lien+prior+dep)/mkt:null;
+ const base=pub?pub*1.4:mkt;
+ const limit=base?base*.9-lien-prior:null;
+ const hug=limit==null||!dep?null:(dep<=limit&&dep<=70000);
+ const small=dep?dep<=14500:null;
+ return{mkt,pub,lien,prior,dep,ratio,limit,hug,small,base}
+}
+function safeStat(it){
+ let ct=0,cok=0,risk=0,crisk=0,done=0,total=0;
+ for(const sec of SAFE){if(!applies(sec,it))continue;for(const [k,,,cr] of sec.items){total++;const v=(it.safe||{})[k];if(v)done++;if(v==='risk'){risk++;if(cr)crisk++}if(cr){ct++;if(v==='ok'||v==='na')cok++}}}
+ return{ct,cok,risk,crisk,done,total}
+}
+function verdict(it){
+ const s=safeStat(it),c=calcOf(it);
+ if(s.crisk)return{c:'bad',t:'계약 중단 권고',d:`필수 항목 ${s.crisk}개에서 위험이 확인됐어요.`};
+ if(c.ratio!=null&&c.ratio>.8)return{c:'bad',t:'깡통전세 위험',d:`선순위+내 보증금이 시세의 ${Math.round(c.ratio*100)}%예요.`};
+ if(s.risk||(c.ratio!=null&&c.ratio>.7)||c.hug===false)return{c:'warn',t:'주의 필요',d:[s.risk?`위험 표시 ${s.risk}개`:'',c.ratio>.7?`깡통 위험도 ${Math.round(c.ratio*100)}%`:'',c.hug===false?'HUG 간이 판정 불가':''].filter(Boolean).join(' · ')};
+ if(s.ct&&s.cok===s.ct)return{c:'ok',t:'필수 확인 완료',d:'잔금일까지 등기부 재확인을 잊지 마세요.'};
+ return{c:'todo',t:`필수 확인 ${s.cok}/${s.ct}`,d:'아직 확인하지 않은 필수 항목이 있어요.'};
+}
+const monthly=it=>{const r=num(it.rent),f=num(it.fee);return r==null&&f==null?null:(r||0)+(f||0)};
+const age=it=>{const b=num(it.built);return b?new Date().getFullYear()-b:null};
+
+/* ---------- 렌더 ---------- */
+const app=$('#app');
+function band(title,sub,left,right){return `<div class="band"><div class="in">${left||''}<div style="flex:1"><h1>${title}</h1>${sub?`<p class="sub">${sub}</p>`:''}</div>${right||''}</div></div>`}
+function status(){const el=$('#stat');if(!el)return;el.innerHTML=statusHTML()}
+function statusHTML(){
+ const a=localOK?'<b>이 기기에 저장됨</b>':'<b style="color:var(--bad)">기기 저장 실패 — 백업 메뉴에서 내보내기 하세요</b>';
+ const cl={wait:'클라우드 백업 연결 중…',on:'클라우드 백업 켜짐'+(cloudAt?' · '+cloudAt:''),off:'서버 저장 없음 — 하루 끝나면 내보내기',err:'클라우드 백업 일시 오류 — 기기에는 저장됨'}[cloud];
+ return a+' · '+cl;
+}
+function render(){
+ if(V.view==='detail'&&!cur())V.view='home';
+ killMaps();closeViewer();
+ if(V.view==='home')app.innerHTML=homeHTML();
+ else if(V.view==='map')app.innerHTML=mapHTML();
+ else if(V.view==='detail')app.innerHTML=detailHTML();
+ else if(V.view==='compare')app.innerHTML=compareHTML();
+ else if(V.view==='guide')app.innerHTML=guideHTML();
+ else if(V.view==='backup')app.innerHTML=backupHTML();
+ upd();fillThumbs();
+ if(V.view==='map')initMapView();
+}
+function homeHTML(){
+ const L=list();
+ const cards=L.map((it,i)=>{
+  const vd=verdict(it),cs=condStat(it),a=bestArea(it),mo=monthly(it);
+  const money=priceText(it);
+  const meta=[it.htype,it.layout,a?`${a.toFixed(1)}㎡ (${(a/PY).toFixed(1)}평)`:'',it.floor?`${it.floor}층${it.floors?'/'+it.floors:''}`:'',it.dir?it.dir+'향':'',age(it)!=null?`${age(it)}년차`:''].filter(Boolean).map(esc).join(' · ');
+  return `<button class="card" data-act="open" data-id="${esc(it.id)}">${(it.photos||[]).length?`<img class="cthumb" alt="" data-thumb="${esc(it.photos[0])}">`:''}<h3><span class="tag">${i+1}</span>${esc(it.name||'이름 없음')}</h3>
+   <div class="money">${esc(money)}</div><div class="meta">${meta||'정보 입력 전'}</div>
+   ${it.addr?`<div class="meta">${esc(it.addr)}</div>`:''}
+   <div class="badges"><span class="bd ${vd.c}">${esc(vd.t)}</span>${cs.score!=null?`<span class="bd">방 상태 ${cs.score}점${cs.b?` · 문제 ${cs.b}`:''}</span>`:''}${mo!=null&&it.deal!=='전세'?`<span class="bd">월 ${mo}만</span>`:''}${it.star?`<span class="bd">${'★'.repeat(it.star)}</span>`:''}</div></button>`}).join('');
+ return band('매물 체크 노트','방 보러 다니며 기록하고, 안전하게 계약하기')+
+ `<div class="wrap"><p class="stat" id="stat">${statusHTML()}</p>
+ <button class="big" data-act="new">＋ 새 매물 기록</button>
+ <div class="row2"><button class="sec" data-act="compare">비교</button><button class="sec" data-act="map">지도</button><button class="sec" data-act="guide">준비물</button><button class="sec" data-act="backup">내보내기</button></div>
+ ${cards||`<div class="empty"><b>아직 기록한 매물이 없어요</b>집을 하나 볼 때마다 "새 매물 기록"을 눌러 주세요. 집 안에서 "현재 위치로 핀"을 누르면 지도에 표시되고, 사진 탭에서 바로 찍어 저장할 수 있어요.</div>`}</div>`;
+}
+function priceText(it){return it.deal==='전세'?`전세 ${man(num(it.dep))}`:`${man(num(it.dep))} / ${num(it.rent)??'-'}${it.fee?` + 관리비 ${num(it.fee)??'-'}`:''}`}
+function mapHTML(){
+ const L=list(),n=L.filter(x=>num(x.lat)!=null).length;
+ return band('지도',`${n}개 매물에 핀`,'<button class="ib" data-act="back">‹ 목록</button>')+
+ `<div class="wrap" style="padding-bottom:10px"><p class="hint" style="margin:0">핀 색: 파랑 필수 확인 완료 · 주황 확인 중 · 진한 주황 주의 · 빨강 위험. 핀을 누르면 매물을 열 수 있어요.${L.length>n?` 핀이 없는 매물 ${L.length-n}개는 매물의 기본 탭에서 핀을 찍어 주세요.`:''}</p></div><div id="bigmap" class="bigmap"></div>`;
+}
+function photoHTML(it){
+ const ps=it.photos||[];
+ return `<button class="big" data-act="addphoto">＋ 사진 찍기 · 앨범에서 추가</button>
+ <p class="hint">버튼을 누르면 "사진 찍기"와 "사진 보관함"을 고를 수 있어요. 사진은 이 앱 안에 줄여서(긴 변 1600px) 저장되고, 앱에서 찍은 사진은 아이폰 앨범에 따로 남지 않아요.</p>
+ ${ps.length?`<div class="thumbs">${ps.map((id,i)=>`<button class="ph" data-act="viewphoto" data-i="${i}" aria-label="사진 ${i+1} 크게 보기"><img alt="" data-thumb="${esc(id)}"></button>`).join('')}</div>
+ <button class="btn" data-act="sharephotos" style="margin-top:12px">이 매물 사진 모두 공유 (에어드롭·앨범 저장)</button>`:'<div class="empty"><b>사진이 없어요</b>화장실, 창밖 풍경, 곰팡이 의심 부분, 보일러 스티커, 건물 외관을 찍어 두면 비교할 때 좋아요.</div>'}`;
+}
+function seg(field,opts,val){return `<div class="seg" data-g="${field}">${opts.map(o=>`<button type="button" data-act="one" data-f="${field}" data-v="${esc(o)}" aria-pressed="${val===o}">${esc(o)}</button>`).join('')}</div>`}
+function multi(field,opts,arr){arr=arr||[];return `<div class="seg">${opts.map(o=>`<button type="button" data-act="multi" data-f="${field}" data-v="${esc(o)}" aria-pressed="${arr.includes(o)}">${esc(o)}</button>`).join('')}</div>`}
+function inp(field,label,it,type='text',unit='',ph='',dl=''){return `<label class="f"><span>${label}</span>${unit?'<div class="unit">':''}<input type="${type}" ${type==='number'?'inputmode="decimal" step="any"':''} ${dl?`list="${dl}" autocomplete="off"`:''} id="f_${field}" data-f="${field}" value="${esc(it[field]??'')}" placeholder="${esc(ph)}">${unit?`<i>${unit}</i></div>`:''}</label>`}
+const IC=p=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICON={
+ basic:IC('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>'),
+ photo:IC('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/>'),
+ cond:IC('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/>'),
+ safe:IC('<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>'),
+ memo:IC('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'),
+ pin:IC('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')
+};
+const SITEQ=[
+ ['q_owner','집주인 이름은? (등기부 소유자와 대조)'],
+ ['q_lien','대출(근저당)이 있나요? 금액은?'],
+ ['q_price','매매가와 공시가격은?'],
+ ['q_ins','전세보증보험(HUG·HF·SGI) 가입되나요?'],
+ ['q_move','전입신고·확정일자 되나요?'],
+ ['q_kind','다세대인가요, 다가구인가요? 다가구면 다른 세대 보증금 합계는?'],
+ ['q_doc','계약 때 납세증명서·확정일자 현황 보여 주시나요?'],
+ ['q_trust','신탁등기나 위반건축물은 아니죠?'],
+ ['q_movein','2월 입주 되나요? 잔금일 조정은?'],
+ ['q_fee','관리비 포함 항목, 겨울 공과금 평균은?'],
+ ['q_fix','도배·장판·고장 난 곳 수리해 주나요?'],
+ ['q_nego','가격 조정 여지가 있나요?']
+];
+const PROS=['채광 좋음','역 가까움','넓음','수납 많음','깨끗함','조용함','신축','옵션 좋음','관리비 저렴','주차 편함','뷰 좋음','보안 좋음'];
+const CONS=['어두움','좁음','곰팡이','소음','외풍','수압 약함','냄새','언덕','역에서 멂','관리비 비쌈','오래됨','사생활 노출'];
+const OPEN=new Set(),SHUT=new Set();
+function acc(id,title,meta,body,def){const open=OPEN.has(id)||(def&&!SHUT.has(id));return `<details class="acc" data-acc="${id}"${open?' open':''}><summary><span>${title}</span>${meta}</summary><div class="accb">${body}</div></details>`}
+function tri(kind,key,val,labels){const vals=kind==='cond'?['g','m','b']:['ok','na','risk'];return `<div class="tri">${vals.map((v,i)=>`<button type="button" data-act="${kind}" data-k="${key}" data-v="${v}" aria-pressed="${val===v}">${labels[i]}</button>`).join('')}</div>`}
+function detailHTML(){
+ const it=cur(),T=V.tab;
+ const tabs=[['basic','기본'],['photo','사진'],['cond','상태'],['safe','안전'],['memo','메모']];
+ const top=band(`<span id="hname">${esc(it.name||'이름 없음')}</span>`,'<span data-d="sum"></span>',`<button class="ib" data-act="back" aria-label="목록으로">‹ 목록</button>`,'');
+ const body={basic:basicHTML,photo:photoHTML,cond:condHTML,safe:safeHTML,memo:memoHTML}[T](it);
+ const bar=`<nav class="tabbar" aria-label="매물 화면 전환">${tabs.map(([k,l])=>`<button data-act="tab" data-v="${k}" aria-pressed="${T===k}">${ICON[k]}<span>${l}</span><small data-d="${k}Tab"></small></button>`).join('')}</nav>`;
+ const fab=T!=='photo'?`<button class="fab" data-act="addphoto" aria-label="이 매물 사진 추가">${ICON.photo}</button>`:'';
+ return top+`<div class="wrap dw">${body}</div>`+fab+bar;
+}
+function basicHTML(it){
+ const rooms=(it.rooms||[]).map((r,i)=>`<div class="roomrow"><input type="text" data-room="${i}" data-rf="n" value="${esc(r.n)}" placeholder="공간" aria-label="공간 이름"><input type="number" inputmode="decimal" step="any" data-room="${i}" data-rf="w" value="${esc(r.w)}" placeholder="가로 m" aria-label="가로(m)"><em>×</em><input type="number" inputmode="decimal" step="any" data-room="${i}" data-rf="h" value="${esc(r.h)}" placeholder="세로 m" aria-label="세로(m)"><button class="x" data-act="rmroom" data-i="${i}" aria-label="이 공간 삭제">×</button></div>`).join('');
+ const dls=['agency','phone','agent'].map(f=>`<datalist id="dl_${f}">${[...new Set(list().map(x=>x[f]).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`).join('');
+ return `<section class="blk"><h2>매물</h2>
+ ${inp('name','이름',it,'text','','예: 영통역 오피스텔 7층')}
+ <div class="lbl">유형</div>${seg('htype',HTYPES,it.htype)}
+ <div class="lbl">거래</div>${seg('deal',DEALS,it.deal)}</section>
+ <section class="blk"><h2>위치</h2>
+ ${inp('addr','주소·건물명·호수',it,'text','','등기부와 대조할 호수까지')}
+ <div class="pinrow"><button class="btn pri" data-act="gps">${ICON.pin}<span>현재 위치로 핀</span></button><button class="btn" data-act="pick">지도에서 고르기</button></div>
+ <p class="pinst"><span data-d="pin">-</span><a data-d="kakao" target="_blank" rel="noopener" hidden>카카오맵에서 보기</a></p>
+ <div class="in3">${inp('station','가까운 역',it)}${inp('walk','도보',it,'number','분')}${inp('commute','통근',it,'number','분')}</div></section>
+ <section class="blk"><h2>비용 <small>만원 단위</small></h2>
+ <div class="in3">${inp('dep','보증금',it,'number','만')}${inp('rent','월세',it,'number','만')}${inp('fee','관리비',it,'number','만')}</div>
+ <div class="out"><div><b data-d="monthly">-</b> <span>매달 나가는 돈</span></div><div><b data-d="dep">-</b> <span>보증금</span></div></div>
+ <div class="lbl">관리비에 포함된 것</div>${multi('feeInc',FEEINC,it.feeInc)}</section>
+ <section class="blk"><h2>크기 <small>가로 × 세로, 미터</small></h2>
+ ${rooms}<button class="add" data-act="addroom">＋ 공간 추가</button>
+ <p class="hint">아이폰 "측정" 앱이나 줄자로 재요. 정확한 값은 전용면적을 쓰세요.</p>
+ ${inp('area','전용면적 (매물 정보·건축물대장)',it,'number','㎡')}
+ <div class="out"><div><b data-d="area">-</b> <span>실측 합계</span></div><div><b data-d="py">-</b> <span>평</span></div></div>
+ <div class="lbl">구조</div>${seg('layout',LAYOUTS,it.layout)}</section>
+ <section class="blk"><h2>층 · 방향 · 연식</h2>
+ <div class="in2">${inp('floor','해당 층',it,'number','층')}${inp('floors','건물 전체',it,'number','층')}</div>
+ ${seg('ftype',FLOORT,it.ftype)}
+ <div class="lbl">방향 <small>큰 창 밖을 보고 아이폰 "나침반" 앱으로</small></div>${seg('dir',DIRS,it.dir)}
+ <div class="in2">${inp('built','준공 연도',it,'number','년','예: 2015')}<div class="f"><span class="fl">연식</span><div class="agebox"><b data-d="age">-</b></div></div></div></section>
+ <section class="blk"><h2>부동산</h2>
+ ${pickHTML(it)}<p class="hint" data-d="prefill"></p>
+ <div class="in2">${inp('agency','부동산',it,'text','','','dl_agency')}${inp('phone','연락처',it,'tel','','','dl_phone')}</div>
+ <div class="in2">${inp('agent','담당자',it,'text','','','dl_agent')}${inp('visit','방문 일시',it,'datetime-local')}</div>${dls}</section>
+ <section class="blk"><h2>옵션 · 시설</h2>
+ ${multi('opts',OPTS,it.opts)}
+ <div class="in2"><div><div class="lbl">엘리베이터</div>${seg('elev',['있음','없음'],it.elev)}</div><div><div class="lbl">주차</div>${seg('park',PARK,it.park)}</div></div>
+ ${inp('movein','입주 가능일',it,'date')}</section>`;
+}
+function condHTML(it){
+ return `<div class="out"><div><b data-d="condScore">-</b> <span>상태 점수</span></div><div><b data-d="condDone">-</b> <span>확인</span></div><div><b data-d="condBad" class="badtxt">-</b> <span>문제</span></div></div>
+ <p class="hint">한 구역을 다 둘러봤으면 "나머지 모두 좋음"을 누르고, 다른 것만 고쳐요. 같은 버튼을 다시 누르면 지워져요.</p>`+
+ COND.map(([t,items],si)=>acc('c'+si,t,`<small data-d="cs:${si}"></small>`,
+  `<button class="allok" data-act="allok" data-si="${si}">나머지 모두 좋음</button>`+
+  items.map(([k,l,h])=>`<div class="rw"><div class="rl"><div class="t">${l}</div>${h?`<div class="how">${h}</div>`:''}</div>${tri('cond',k,(it.cond||{})[k],['좋음','보통','문제'])}</div>`).join(''),si===0)).join('')+
+ `<label class="f" style="margin-top:14px"><span>상태 메모 <small>키보드 마이크로 말해도 돼요</small></span><textarea data-f="condMemo" id="f_condMemo" placeholder="예: 화장실 환풍기 소음, 북쪽 벽 곰팡이">${esc(it.condMemo||'')}</textarea></label>`;
+}
+function calcHTML(it){
+ const c=it.calc||{};
+ const ci=(k,l,ph)=>`<label class="f"><span>${l}</span><div class="unit"><input type="number" inputmode="decimal" step="any" data-calc="${k}" id="c_${k}" value="${esc(c[k]??'')}" placeholder="${ph||''}"><i>만</i></div></label>`;
+ return `<div class="calc"><div class="lbl">깡통전세 계산기 <small>만원 단위</small></div>
+ <div class="in2">${ci('mkt','매매 시세','실거래·KB 시세')}${ci('pub','공시가격','공시가격알리미')}</div>
+ <div class="in2">${ci('lien','선순위 채권최고액 합계','등기부 을구')}${ci('prior','선순위 임차보증금 합계','다가구일 때')}</div>
+ <p class="hint">내 보증금: <b data-d="dep2">-</b> (기본 탭에서 입력)</p>
+ <div class="res" data-d="ratio"></div><div class="res" data-d="hug"></div><div class="res" data-d="small"></div>
+ <p class="how">간이 추정이에요. HUG는 빌라·다세대처럼 공시가격이 있는 주택을 공시가격 × 126% 기준으로 보고 선순위 채권을 빼서 계산해요. 실제 가입 여부는 계약 전에 보증기관에서 확인하세요. 수원은 과밀억제권역이라 보증금 1억 4,500만 원 이하면 최대 4,800만 원까지 최우선변제 대상이에요.</p></div>`;
+}
+function safeHTML(it){
+ return `<div class="verdict" data-d="verdict"><b>-</b><p></p></div>
+ <div class="meter"><i data-d="safeBar" style="width:0"></i></div><p class="hint" data-d="safeProg" style="margin:0 0 14px"></p>`+
+ acc('q','현장에서 부동산에 물어볼 것',`<small data-d="qa"></small>`,
+  `<p class="hint">들은 답을 짧게 적어 두세요. 나중에 서류와 맞는지 대조해요.</p>`+SITEQ.map(([k,l])=>`<label class="f"><span>${l}</span><input type="text" data-qa="${k}" id="q_${k}" value="${esc((it.qa||{})[k]||'')}" placeholder="들은 답"></label>`).join(''),true)+
+ `<p class="hint" style="margin:14px 0 8px">아래는 서류로 확인하는 항목이에요. <span class="cr">필수</span> 항목에 "위험"이 하나라도 있으면 계약 중단을 권해요.</p>`+
+ SAFE.map((sec,i)=>{const ap=applies(sec,it);return acc('s'+i,sec.t,`<small data-d="sec:${esc(sec.t)}"></small>`,
+  (!ap?`<div class="na-note">건물 유형이 "${sec.only}"일 때만 판정에 들어가요. 헷갈리면 건축물대장으로 확인하세요.</div>`:'')+(sec.calc?calcHTML(it):'')+
+  sec.items.map(([k,l,h,cr])=>`<div class="rw st"><div class="rl"><div class="t">${cr?'<span class="cr">필수</span>':''}${l}</div>${h?`<div class="how">${h}</div>`:''}</div>${tri('safe',k,(it.safe||{})[k],['확인·안전','해당없음','위험'])}</div>`).join(''),false)}).join('')+
+ `<label class="f" style="margin-top:14px"><span>안전 확인 메모 (금액, 날짜, 들은 말)</span><textarea data-f="safeMemo" id="f_safeMemo" placeholder="예: 근저당 채권최고액 1억 2천(○○은행), 12/18 열람">${esc(it.safeMemo||'')}</textarea></label>`;
+}
+function memoHTML(it){
+ return `<section class="blk"><h2>좋았던 점</h2>${multi('tp',PROS,it.tp)}<textarea data-f="pros" id="f_pros" placeholder="직접 쓰기">${esc(it.pros||'')}</textarea></section>
+ <section class="blk"><h2>아쉬운 점</h2>${multi('tc',CONS,it.tc)}<textarea data-f="cons" id="f_cons" placeholder="직접 쓰기">${esc(it.cons||'')}</textarea></section>
+ <section class="blk"><h2>내 평점</h2><div class="stars">${[1,2,3,4,5].map(n=>`<button data-act="star" data-v="${n}" class="${(it.star||0)>=n?'on':''}" aria-label="${n}점">★</button>`).join('')}</div></section>
+ <section class="blk"><h2>자유 메모</h2><textarea data-f="memo" id="f_memo" style="min-height:130px" placeholder="협상 조건, 다시 볼 점 등">${esc(it.memo||'')}</textarea></section>
+ <button class="big" data-act="new">이 매물 끝 · 다음 매물 기록</button>
+ <button class="delb" data-act="del">이 매물 삭제</button>`;
+}
+
+/* ---------- 비교표 ---------- */
+function compareHTML(){
+ const L=list();
+ if(!L.length)return band('비교표','','<button class="ib" data-act="back">‹ 목록</button>')+`<div class="wrap"><div class="empty"><b>비교할 매물이 없어요</b>매물을 두 개 이상 기록하면 나란히 볼 수 있어요.</div></div>`;
+ const R=[
+  ['g','기본'],
+  ['유형',it=>it.htype],['거래',it=>it.deal],['주소',it=>it.addr],['부동산',it=>[it.agency,it.phone].filter(Boolean).join(' ')],
+  ['g','비용'],
+  ['보증금',it=>num(it.dep),'min',man],['월세',it=>num(it.rent),'min',v=>v+'만'],['관리비',it=>num(it.fee),'min',v=>v+'만'],['관리비 포함',it=>(it.feeInc||[]).join(', ')],
+  ['월 고정 지출',monthly,'min',v=>v+'만'],['평당 월 지출',it=>{const m=monthly(it),a=bestArea(it);return m!=null&&a?m/(a/PY):null},'min',v=>v.toFixed(1)+'만'],
+  ['g','공간'],
+  ['면적',bestArea,'max',v=>`${v.toFixed(1)}㎡ (${(v/PY).toFixed(1)}평)`],['구조',it=>it.layout],['층',it=>it.floor?`${it.floor}층${it.floors?'/'+it.floors:''}${it.ftype&&it.ftype!=='일반'?' '+it.ftype:''}`:''],
+  ['방향',it=>it.dir?it.dir+'향':''],['연식',age,'min',v=>v+'년차'],['엘리베이터',it=>it.elev],['주차',it=>it.park],['옵션 수',it=>(it.opts||[]).length||null,'max',v=>v+'개'],
+  ['g','위치'],
+  ['역·정류장',it=>it.station],['도보',it=>num(it.walk),'min',v=>v+'분'],['출근·통학',it=>num(it.commute),'min',v=>v+'분'],['입주 가능일',it=>it.movein],
+  ['g','상태'],
+  ['방 상태 점수',it=>condStat(it).score,'max',v=>v+'점'],['문제 항목',it=>{const c=condStat(it);return c.n?c.b:null},'min',v=>v+'개'],['상태 메모',it=>it.condMemo],
+  ['g','안전'],
+  ['판정',it=>verdict(it).t],['필수 확인',it=>{const s=safeStat(it);return `${s.cok}/${s.ct}`}],['위험 표시',it=>safeStat(it).risk,'min',v=>v+'개'],
+  ['깡통 위험도',it=>calcOf(it).ratio,'min',v=>Math.round(v*100)+'%'],['HUG 간이',it=>{const h=calcOf(it).hug;return h==null?'':h?'가능 추정':'불가 추정'}],['소액임차인',it=>{const s=calcOf(it).small;return s==null?'':s?'해당':'비해당'}],
+  ['g','내 판단'],
+  ['평점',it=>it.star||null,'max',v=>'★'.repeat(v)],['좋았던 점',it=>[...(it.tp||[]),it.pros].filter(Boolean).join(', ')],['아쉬운 점',it=>[...(it.tc||[]),it.cons].filter(Boolean).join(', ')]
+ ];
+ const head=`<tr><th>항목</th>${L.map((it,i)=>`<th>${(it.photos||[]).length?`<img alt="" data-thumb="${esc(it.photos[0])}" style="display:block;width:96px;height:72px;object-fit:cover;border-radius:8px;margin-bottom:6px">`:''}${i+1}. ${esc(it.name||'')}</th>`).join('')}</tr>`;
+ const rows=R.map(r=>{
+  if(r[0]==='g')return `<tr class="grp"><th colspan="${L.length+1}">${r[1]}</th></tr>`;
+  const [label,get,dir,fmt]=r;const vals=L.map(get);
+  let best=null;if(dir&&L.length>1){const nums=vals.filter(v=>typeof v==='number');if(nums.length>1)best=dir==='min'?Math.min(...nums):Math.max(...nums)}
+  return `<tr><th>${label}</th>${vals.map(v=>`<td class="${best!=null&&v===best?'best':''}">${v==null||v===''?'<span style="color:var(--mute)">-</span>':esc(fmt&&typeof v==='number'?fmt(v):v)}</td>`).join('')}</tr>`}).join('');
+ return band('비교표',`${L.length}개 매물 · 주황색이 가장 유리한 값`,'<button class="ib" data-act="back">‹ 목록</button>')+
+ `<div class="wrap" style="max-width:none"><div class="scroll"><table class="cmp"><thead>${head}</thead><tbody>${rows}</tbody></table></div>
+ <p class="hint" style="margin-top:12px">표가 넓으면 옆으로 밀어서 보세요. 이름을 누르면 수정하는 화면은 목록에서 열 수 있어요.</p></div>`;
+}
+
+/* ---------- 가이드 ---------- */
+function guideHTML(){
+ const steps=[
+  ['오늘 밤','준비물 챙기기','줄자(또는 아이폰 측정 앱), 보조배터리, 이 페이지를 홈 화면에 추가'],
+  ['현장','집마다 새 매물 기록','주소 쓰고 "현재 위치로 핀". 부동산 정보는 지난 매물에서 자동으로 채워져요. 사진은 오른쪽 아래 카메라 버튼'],
+  ['현장','상태 탭으로 훑기','구역마다 둘러보고 "나머지 모두 좋음" 후 문제만 고치기. 물 틀기·창문 열기·벽 두드리기·붙박이장 열기'],
+  ['현장','안전 탭의 질문 묻기','"현장에서 부동산에 물어볼 것" 12개를 묻고 답을 짧게 적기'],
+  ['현장','부동산에 바로 요청','호수 포함 정확한 주소, 집주인 이름, 공시가격·근저당 여부, 다가구면 다른 세입자 보증금'],
+  ['당일 밤','안전 탭 채우기','인터넷등기소에서 등기부 직접 열람, 정부24 건축물대장, 계산기 입력'],
+  ['가계약 전','멈추고 확인','가계약금도 등기부상 소유자 본인 계좌로만. "보증보험 불가 시 전액 반환" 조건을 문자로 남기기'],
+  ['계약','서류·특약','납세증명서·확정일자 현황 확인, 특약 넣기, 등기부 재발급'],
+  ['잔금일','같은 날 처리','등기부 재확인 → 송금 → 전입신고 + 확정일자 → 보증보험 신청']
+ ];
+ const links=[['인터넷등기소 (등기부 열람)','https://www.iros.go.kr'],['정부24 (건축물대장, 신분증 진위확인)','https://www.gov.kr'],['부동산공시가격알리미','https://www.realtyprice.kr'],['국토부 실거래가 공개시스템','https://rt.molit.go.kr'],['주택도시보증공사 HUG','https://www.khug.or.kr'],['렌트홈 (등록임대사업자 확인)','https://www.renthome.go.kr'],['브이월드 (중개업소 조회)','https://www.vworld.kr']];
+ return band('준비물·순서','방 보러 가기 전부터 잔금일까지','<button class="ib" data-act="back">‹ 목록</button>')+
+ `<div class="wrap guide"><div class="steps">${steps.map((s,i)=>`<div><b>${i+1}</b><p><strong>${s[1]}</strong><span style="color:var(--acc);font-weight:700;font-size:13px">${s[0]}</span> · ${s[2]}</p></div>`).join('')}</div>
+ <h2>이런 말이 나오면 멈추세요</h2><ul>
+ <li>"등기부는 제가 뽑아 드렸어요, 따로 안 보셔도 돼요"</li>
+ <li>"집주인이 바빠서 대리인이 계약해요" (위임장·인감·직접 통화 없이)</li>
+ <li>"지금 가계약금 안 넣으면 다른 사람이 가져가요"</li>
+ <li>"이사비·대출이자 지원해 드려요", "보증금 일부 돌려드려요"</li>
+ <li>"오피스텔인데 전입신고는 좀…", "납세증명서는 굳이…"</li>
+ <li>"신탁된 집인데 괜찮아요", "근저당은 잔금 때 알아서 갚아요" (특약·확인 없이)</li></ul>
+ <h2>수원에서 알아 둘 숫자</h2><ul>
+ <li>소액임차인: 보증금 1억 4,500만 원 이하 → 최대 4,800만 원 최우선변제 (과밀억제권역 기준, 선순위 담보 설정일의 시행령 적용)</li>
+ <li>HUG 보증: 빌라·다세대는 보증금 + 선순위 채권이 공시가격의 126% 이내, 수도권 보증금 7억 원 이하</li>
+ <li>깡통 위험도: 70% 이하 안전권, 80% 넘으면 피하기</li></ul>
+ <h2>바로가기</h2><ul>${links.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('')}</ul>
+ <p class="hint">안심전세앱은 앱스토어에서 "안심전세"로 검색하세요. 이 앱의 판정은 참고용이에요. 최종 계약 전에는 보증기관·법률 상담(대한법률구조공단, 전세피해지원센터)을 받아 보세요.</p></div>`;
+}
+function backupHTML(){
+ const n=list().length;
+ return band('내보내기 · 백업',`매물 ${n}개`,'<button class="ib" data-act="back">‹ 목록</button>')+
+ `<div class="wrap"><p class="stat" id="stat">${statusHTML()}</p>
+ <h2 class="h2">컴퓨터로 옮기기</h2>
+ <button class="btn pri" data-act="sharecsv">엑셀용 CSV 공유 (에어드롭·카톡·메일)</button>
+ <button class="btn" data-act="sharejson">백업 JSON 공유 (사진 제외, 가벼움)</button>
+ <button class="btn" data-act="mkjsonp">사진 포함 백업 만들기 (용량 큼)</button>
+ <button class="btn" data-act="excsv">CSV 파일로 저장</button>
+ <button class="btn" data-act="exjson">백업 JSON 파일로 저장</button>
+ <button class="btn" data-act="copycsv">CSV 내용 복사</button>
+ <button class="btn" data-act="copyjson">백업 내용 복사</button>
+ <p class="hint">파일 저장이 막히면 "복사"를 눌러 메모·카카오톡 나에게 보내기·메일에 붙여 넣으세요. CSV는 엑셀·구글 시트에서 바로 열려요.</p>
+ <h2 class="h2" style="margin-top:20px">백업 불러오기</h2>
+ <button class="btn" data-act="import">JSON 백업 파일 불러오기</button>
+ <p class="hint">같은 매물은 더 최근에 고친 쪽이 남아요.</p>
+ <h2 class="h2" style="margin-top:20px">저장 방식</h2>
+ <p class="hint" style="margin:0">기록은 서버 없이 이 휴대폰 브라우저 안에만 저장돼요. 사파리에서 공유 → "홈 화면에 추가"로 앱처럼 열어 쓰는 걸 권해요 (사파리 탭으로만 쓰면 오래 안 열었을 때 저장 데이터가 지워질 수 있어요). 하루 일정이 끝나면 "공유하기"로 한 번 내보내 두세요. 컴퓨터에서 이 HTML 파일을 열고 백업 JSON을 불러오면 같은 화면으로 볼 수 있어요.</p>
+ <div id="out"></div></div>`;
+}
+
+/* ---------- 파생 값 갱신 ---------- */
+function setD(k,html,cls){document.querySelectorAll(`[data-d="${CSS.escape(k)}"]`).forEach(el=>{el.innerHTML=html;if(cls!==undefined)el.className=cls})}
+function upd(){
+ const it=cur();if(!it||V.view!=='detail')return;
+ const a=areaOf(it),b=bestArea(it),mo=monthly(it);
+ setD('area',a?a.toFixed(1)+'㎡':'-');setD('py',b?(b/PY).toFixed(1)+'평':'-');
+ setD('monthly',mo!=null?mo+'만':'-');setD('dep',man(num(it.dep)));setD('dep2',man(num(it.dep)));
+ const ag=age(it);setD('age',ag!=null?ag+'년차':'-');
+ const cs=condStat(it);setD('condScore',cs.score!=null?cs.score+'점':'-');setD('condDone',`${cs.n}/${totalCond}`);setD('condBad',String(cs.b));setD('condTab',cs.score!=null?String(cs.score):'');
+ COND.forEach(([t,items],si)=>{let d=0;for(const [k] of items)if((it.cond||{})[k])d++;setD('cs:'+si,`${d}/${items.length}`)});
+ setD('qa',`${Object.values(it.qa||{}).filter(Boolean).length}/${SITEQ.length}`);
+ {const b2=bestArea(it);setD('sum',esc([priceText(it),b2?(b2/PY).toFixed(1)+'평':'',it.floor?it.floor+'층':'',it.dir?it.dir+'향':''].filter(Boolean).join(' · ')))}
+ setD('prefill',it._pre?'부동산 정보는 지난 매물에서 가져왔어요. 다르면 고쳐 주세요.':'');
+ const pn=(it.photos||[]).length;setD('photoTab',pn?pn+'장':'');
+ const la=num(it.lat),lo=num(it.lng),hp=la!=null&&lo!=null;setD('pin',hp?'찍혀 있음':'없음');
+ const ka=document.querySelector('[data-d="kakao"]');if(ka){ka.hidden=!hp;if(hp)ka.href=`https://map.kakao.com/link/map/${encodeURIComponent(String(it.name||'매물').replace(/[,\/]/g,' '))},${la},${lo}`}
+ const ss=safeStat(it),vd=verdict(it);setD('safeTab',`${ss.cok}/${ss.ct}`);
+ const ve=document.querySelector('[data-d="verdict"]');if(ve){ve.className='verdict '+vd.c;ve.innerHTML=`<b>${esc(vd.t)}</b><p>${esc(vd.d)}</p>`}
+ const bar=document.querySelector('[data-d="safeBar"]');if(bar)bar.style.width=(ss.ct?ss.cok/ss.ct*100:0)+'%';
+ setD('safeProg',`필수 ${ss.cok}/${ss.ct} 확인 · 전체 ${ss.done}/${ss.total} 체크`);
+ for(const sec of SAFE){let d=0;for(const [k] of sec.items)if((it.safe||{})[k])d++;setD('sec:'+sec.t,`${d}/${sec.items.length}`)}
+ const c=calcOf(it);
+ if(document.querySelector('[data-d="ratio"]')){
+  if(c.ratio!=null){const p=Math.round(c.ratio*100);setD('ratio',`깡통 위험도 <b>${p}%</b> · ${p>80?'위험: 피하세요':p>70?'주의 구간':'안전권'} <br><span class="how">(${man(c.lien)} + ${man(c.prior)} + 내 ${man(c.dep)}) ÷ 시세 ${man(c.mkt)}</span>`,'res '+(p>80?'bad':p>70?'warn':'ok'))}else setD('ratio','시세를 입력하면 깡통 위험도를 계산해요','res');
+  if(c.hug!=null)setD('hug',`HUG 간이 판정 <b>${c.hug?'가능 추정':'불가 추정'}</b><br><span class="how">${c.pub?'공시가격×140%':'시세'} ${man(c.base)} × 90% − 선순위 = 한도 ${man(c.limit)}${c.dep>70000?' · 수도권 7억 초과':''}</span>`,'res '+(c.hug?'ok':'bad'));else setD('hug','공시가격 또는 시세와 보증금을 넣으면 HUG 간이 판정을 보여 줘요','res');
+  if(c.small!=null)setD('small',c.small?`소액임차인 <b>해당</b> · 최대 4,800만 원 최우선변제 대상 (선순위 담보 설정일 기준 확인 필요)`:`소액임차인 <b>비해당</b> · 보증금이 1억 4,500만 원을 넘어 최우선변제가 없어요`,'res '+(c.small?'ok':''));else setD('small','보증금을 입력하면 소액임차인 여부를 보여 줘요','res');
+ }
+}
+
+/* ---------- 이벤트 ---------- */
+function onField(t){
+ const it=cur();if(!it)return;
+ if(t.dataset.f){it[t.dataset.f]=t.value;if(t.dataset.f==='name'){const h=$('#hname');if(h)h.textContent=t.value||'이름 없음'}}
+ else if(t.dataset.room!=null){const r=it.rooms[+t.dataset.room];if(!r)return;r[t.dataset.rf]=t.value}
+ else if(t.dataset.qa){it.qa=it.qa||{};it.qa[t.dataset.qa]=t.value}
+ else if(t.dataset.calc){it.calc=it.calc||{};it.calc[t.dataset.calc]=t.value}
+ else return;
+ touch(it);upd();
+}
+document.addEventListener('input',e=>onField(e.target));
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id==='fileIn')return doImport(t);
+ if(t.id==='photoIn'){const fs=[...(t.files||[])];t.value='';if(fs.length)addPhotos(fs);return}
+ if(t.id==='pickAgent'){const it=cur(),c=it&&contactsFor(it)[+t.value];if(c){[it.agency,it.agent,it.phone]=c;for(const f of ['agency','agent','phone']){const el=$('#f_'+f);if(el)el.value=it[f]||''}touch(it);toast('부동산 정보를 불러왔어요')}t.value='';return}
+ if(t.tagName==='SELECT')onField(t)});
+function contactsFor(it){const m=new Map();for(const x of list()){if(x.id===it.id)continue;const c=[x.agency||'',x.agent||'',x.phone||''];if(!c.some(Boolean))continue;const k=c.join('|');if(!m.has(k))m.set(k,c)}return [...m.values()]}
+function pickHTML(it){const cs=contactsFor(it);if(!cs.length)return '';return `<label class="f"><span>이전에 입력한 부동산 불러오기</span><select id="pickAgent"><option value="">선택하면 부동산·담당자·연락처가 채워져요</option>${cs.map((c,i)=>`<option value="${i}">${esc(c.filter(Boolean).join(' · '))}</option>`).join('')}</select></label>`}
+
+function newItem(){
+ const now=Date.now(),id='L'+now.toString(36)+Math.random().toString(36).slice(2,6),L=list(),n=L.length+1,last=L[L.length-1];
+ const d=new Date(),p=x=>String(x).padStart(2,'0');
+ const x={id,createdAt:now,updatedAt:now,name:`매물 ${n}`,htype:'오피스텔',deal:'월세',rooms:[{n:'방',w:'',h:''}],feeInc:[],opts:[],cond:{},safe:{},calc:{},qa:{},tp:[],tc:[],star:0,visit:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
+ if(last){for(const f of ['agency','agent','phone','htype','deal'])if(last[f])x[f]=last[f];if(last.agency||last.agent||last.phone)x._pre=1}
+ return x;
+}
+
+function go(v){Object.assign(V,v);render();window.scrollTo(0,0)}
+function press(btn){const grp=btn.parentElement;grp.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'))}
+app.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const act=b.dataset.act,it=cur();
+ if(act==='new'){const x=newItem();S.items[x.id]=x;touch(x);go({view:'detail',id:x.id,tab:'basic'})}
+ else if(act==='open')go({view:'detail',id:b.dataset.id,tab:'basic'});
+ else if(act==='back')go({view:'home',id:null});
+ else if(act==='compare'||act==='guide'||act==='backup'||act==='map')go({view:act});
+ else if(act==='mkjsonp'){toast('백업을 만드는 중…');try{const s=await toJSONP();readySheet([new File([s],`매물백업_사진포함_${today()}.json`,{type:'application/json'})],'사진 포함 백업 준비 완료')}catch(e){toast('백업을 만들지 못했어요')}}
+ else if(!it&&['gps','pick','addphoto','viewphoto','sharephotos','allok'].includes(act))return;
+ else if(act==='gps'){const id=it.id;locate(p=>{const x=S.items[id];if(!x)return;x.lat=+p.lat.toFixed(6);x.lng=+p.lng.toFixed(6);touch(x);upd();toast(`현재 위치로 핀을 찍었어요 (오차 약 ${Math.round(p.acc)}m)`)})}
+ else if(act==='pick')openPicker();
+ else if(act==='allok'){const items=COND[+b.dataset.si][1];it.cond=it.cond||{};let n=0;for(const [k] of items)if(!it.cond[k]){it.cond[k]='g';n++;document.querySelectorAll(`[data-act=cond][data-k="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='g'))}touch(it);upd();toast(n?`${n}개를 좋음으로 채웠어요`:'이미 모두 체크돼 있어요');const d=b.closest('details'),nx=d&&d.nextElementSibling;if(n&&nx&&nx.tagName==='DETAILS'){d.open=false;nx.open=true;nx.scrollIntoView({block:'start',behavior:'smooth'})}}
+ else if(act==='addphoto')$('#photoIn').click();
+ else if(act==='viewphoto')viewPhoto(+b.dataset.i);
+ else if(act==='sharephotos'){toast('사진 준비 중…');const fs=[];for(const [i,id] of (it.photos||[]).entries()){const r=await pGet(id).catch(()=>null);if(r)fs.push(new File([r.blob],photoName(it,i),{type:'image/jpeg'}))}if(fs.length)readySheet(fs,'사진 준비 완료');else toast('사진을 불러오지 못했어요')}
+ else if(act==='tab'){V.tab=b.dataset.v;render();window.scrollTo(0,0)}
+ else if(!it&&['one','multi','cond','safe','star','addroom','rmroom','del'].includes(act))return;
+ else if(act==='one'){const f=b.dataset.f,v=b.dataset.v;if(it[f]===v){it[f]='';b.setAttribute('aria-pressed','false')}else{it[f]=v;press(b)}touch(it);if(f==='htype'&&V.tab==='safe')render();else upd()}
+ else if(act==='multi'){const f=b.dataset.f,v=b.dataset.v;const a=new Set(it[f]||[]);a.has(v)?a.delete(v):a.add(v);it[f]=[...a];b.setAttribute('aria-pressed',a.has(v));touch(it)}
+ else if(act==='cond'||act==='safe'){const m=act==='cond'?'cond':'safe',k=b.dataset.k,v=b.dataset.v;it[m]=it[m]||{};if(it[m][k]===v){delete it[m][k];b.setAttribute('aria-pressed','false')}else{it[m][k]=v;press(b)}touch(it);upd()}
+ else if(act==='star'){const n=+b.dataset.v;it.star=it.star===n?0:n;b.parentElement.querySelectorAll('button').forEach((x,i)=>x.classList.toggle('on',i<it.star));touch(it)}
+ else if(act==='addroom'){it.rooms=it.rooms||[];it.rooms.push({n:['거실','주방','화장실','방2','베란다'][Math.min(it.rooms.length-1,4)]||'공간',w:'',h:''});touch(it);const y=window.scrollY;render();window.scrollTo(0,y)}
+ else if(act==='rmroom'){it.rooms.splice(+b.dataset.i,1);touch(it);const y=window.scrollY;render();window.scrollTo(0,y)}
+ else if(act==='del')modal(`"${esc(it.name)}" 삭제할까요?`,'기록이 사라져요. 필요하면 먼저 내보내기 하세요.',()=>{(it.photos||[]).forEach(id=>pDel(id).catch(()=>{}));it.photos=[];it.deleted=true;touch(it);go({view:'home',id:null});toast('삭제했어요')});
+ else if(act==='excsv')saveFile(`매물비교_${today()}.csv`,'\ufeff'+toCSV());
+ else if(act==='exjson')saveFile(`매물백업_${today()}.json`,toJSON());
+ else if(act==='sharecsv')shareFile(`매물비교_${today()}.csv`,'\ufeff'+toCSV());
+ else if(act==='sharejson')shareFile(`매물백업_${today()}.json`,toJSON());
+ else if(act==='copycsv')copy(toCSV(),'CSV');
+ else if(act==='copyjson')copy(toJSON(),'백업');
+ else if(act==='import')$('#fileIn').click();
+});
+
+document.addEventListener('toggle',e=>{const d=e.target,k=d&&d.dataset&&d.dataset.acc;if(!k)return;if(d.open){OPEN.add(k);SHUT.delete(k)}else{OPEN.delete(k);SHUT.add(k)}},true);
+/* ---------- 모달·토스트 ---------- */
+function modal(title,msg,yes){
+ const m=document.createElement('div');m.className='modal';m.innerHTML=`<div role="dialog" aria-modal="true"><h3>${title}</h3><p>${esc(msg)}</p><div class="mb"><button data-x="no">취소</button><button class="danger" data-x="yes">삭제</button></div></div>`;
+ m.addEventListener('click',e=>{const x=e.target.dataset.x;if(e.target===m||x==='no')m.remove();else if(x==='yes'){m.remove();yes()}});
+ document.body.appendChild(m);m.querySelector('[data-x=no]').focus();
+}
+let tt;function toast(s){let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=s;clearTimeout(tt);tt=setTimeout(()=>el.remove(),2600)}
+
+/* ---------- 내보내기 ---------- */
+function today(){const d=new Date(),p=x=>String(x).padStart(2,'0');return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`}
+function toJSON(){return JSON.stringify({app:'roomcheck',version:1,exportedAt:new Date().toISOString(),items:list()},null,1)}
+function toCSV(){
+ const L=list();
+ const cols=[['이름',x=>x.name],['주소',x=>x.addr],['부동산',x=>x.agency],['담당자',x=>x.agent],['연락처',x=>x.phone],['방문',x=>x.visit],['유형',x=>x.htype],['거래',x=>x.deal],
+  ['보증금(만)',x=>x.dep],['월세(만)',x=>x.rent],['관리비(만)',x=>x.fee],['관리비포함',x=>(x.feeInc||[]).join('/')],['월고정지출(만)',monthly],
+  ['실측(㎡)',x=>{const a=areaOf(x);return a?a.toFixed(2):''}],['실측내역',x=>(x.rooms||[]).filter(r=>r.w&&r.h).map(r=>`${r.n} ${r.w}x${r.h}`).join('/')],['전용면적(㎡)',x=>x.area],['평',x=>{const a=bestArea(x);return a?(a/PY).toFixed(1):''}],
+  ['구조',x=>x.layout],['층',x=>x.floor],['전체층',x=>x.floors],['층특이',x=>x.ftype],['방향',x=>x.dir],['준공연도',x=>x.built],['연식',age],['엘리베이터',x=>x.elev],['주차',x=>x.park],
+  ['위도',x=>x.lat],['경도',x=>x.lng],['사진수',x=>(x.photos||[]).length],['역',x=>x.station],['도보(분)',x=>x.walk],['통근(분)',x=>x.commute],['입주가능일',x=>x.movein],['옵션',x=>(x.opts||[]).join('/')],
+  ['방상태점수',x=>condStat(x).score],['문제항목수',x=>condStat(x).b],['안전판정',x=>verdict(x).t],['필수확인',x=>{const s=safeStat(x);return `${s.cok}/${s.ct}`}],['위험표시수',x=>safeStat(x).risk],
+  ['매매시세(만)',x=>(x.calc||{}).mkt],['공시가격(만)',x=>(x.calc||{}).pub],['선순위채권(만)',x=>(x.calc||{}).lien],['선순위보증금(만)',x=>(x.calc||{}).prior],['깡통위험도',x=>{const r=calcOf(x).ratio;return r==null?'':Math.round(r*100)+'%'}],['HUG간이',x=>{const h=calcOf(x).hug;return h==null?'':h?'가능추정':'불가추정'}],
+  ['평점',x=>x.star||''],['장점',x=>[...(x.tp||[]),x.pros].filter(Boolean).join(', ')],['단점',x=>[...(x.tc||[]),x.cons].filter(Boolean).join(', ')],['메모',x=>x.memo],['방상태메모',x=>x.condMemo],['안전메모',x=>x.safeMemo]];
+ const CL={g:'양호',m:'보통',b:'문제'},SL={ok:'확인',na:'해당없음',risk:'위험'};
+ for(const [t,items] of COND)for(const [k,l] of items)cols.push([`[상태:${t}] ${l}`,x=>CL[(x.cond||{})[k]]||'']);
+ for(const sec of SAFE)for(const [k,l] of sec.items)cols.push([`[안전:${sec.t}] ${l}`,x=>SL[(x.safe||{})[k]]||'']);
+ const q=v=>{v=v==null?'':String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ return [cols.map(c=>q(c[0])).join(','),...L.map(x=>cols.map(c=>q(c[1](x))).join(','))].join('\r\n');
+}
+const mime=n=>n.endsWith('.csv')?'text/csv;charset=utf-8':'application/json';
+async function saveFile(name,data){
+ const C=window.claude;
+ if(C&&C.use){let dl=null;try{dl=await C.use('downloads')}catch(e){}
+  if(dl){try{await dl.save({filename:name,data});toast('파일을 저장했어요');return}catch(e){}}
+  return showOut(data,name)}
+ try{const u=URL.createObjectURL(new Blob([data],{type:mime(name)}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('파일 저장 창을 열었어요');return}catch(e){}
+ showOut(data,name);
+}
+async function shareFile(name,data){
+ try{const f=new File([data],name,{type:mime(name)});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}
+ catch(e){if(e&&e.name==='AbortError')return}
+ saveFile(name,data);
+}
+function showOut(data,name){const o=$('#out');if(!o)return;o.innerHTML=`<h2 class="h2" style="margin-top:20px">파일 저장이 안 되면</h2><p class="hint">아래 내용을 길게 눌러 전체 선택 후 복사하세요. (${esc(name)})</p><textarea readonly style="min-height:200px;font-size:13px">${esc(data)}</textarea>`;o.scrollIntoView({behavior:'smooth'})}
+function copy(text,label){
+ try{navigator.clipboard.writeText(text).then(()=>toast(label+' 내용을 복사했어요'),()=>showOut(text,label))}catch(e){showOut(text,label)}
+}
+function doImport(input){
+ const f=input.files&&input.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=async()=>{try{const d=JSON.parse(r.result);const arr=Array.isArray(d)?d:d.items;if(!Array.isArray(arr))throw 0;let n=0,np=0;
+  for(const x of arr){if(!x||typeof x.id!=='string'||!/^[A-Za-z0-9_\-.~:@+]{1,80}$/.test(x.id))continue;const l=S.items[x.id];if(!l||(x.updatedAt||0)>(l.updatedAt||0)){S.items[x.id]=x;queuePush(x.id);n++}}
+  saveLocal();
+  if(Array.isArray(d.photos)){toast('사진 불러오는 중…');for(const p of d.photos){try{if(!p||typeof p.id!=='string'||typeof p.data!=='string'||!p.data.startsWith('data:image/'))continue;if(await pGet(p.id))continue;const blob=await (await fetch(p.data)).blob();const img=await blobImg(blob);await pPut({id:p.id,lid:p.lid,at:p.at||Date.now(),blob,thumb:await toJpeg(img,360,.7)});np++}catch(e){}}}
+  toast(`매물 ${n}개${np?`, 사진 ${np}장`:''}을 불러왔어요`);render()}catch(e){toast('백업 파일을 읽지 못했어요')}input.value=''};
+ r.readAsText(f);
+}
+
+/* ---------- 사진 (IndexedDB) ---------- */
+let _db=null;
+function idb(){if(_db)return _db;_db=new Promise((res,rej)=>{try{const r=indexedDB.open('roomcheck',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('photos'))r.result.createObjectStore('photos',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});_db.catch(()=>{_db=null});return _db}
+const rq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function store(mode){return (await idb()).transaction('photos',mode).objectStore('photos')}
+async function pPut(x){return rq((await store('readwrite')).put(x))}
+async function pGet(id){return rq((await store('readonly')).get(id))}
+async function pDel(id){delete TURL[id];return rq((await store('readwrite')).delete(id))}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+const TURL={};
+async function thumbURL(id){if(TURL[id])return TURL[id];const r=await pGet(id);if(!r)return null;return TURL[id]=URL.createObjectURL(r.thumb||r.blob)}
+function fillThumbs(){document.querySelectorAll('img[data-thumb]').forEach(img=>thumbURL(img.dataset.thumb).then(u=>{if(u)img.src=u}).catch(()=>{}))}
+async function blobImg(blob){const u=URL.createObjectURL(blob);const img=new Image();img.src=u;try{await img.decode()}catch(e){await new Promise((ok,no)=>{img.onload=ok;img.onerror=no})}setTimeout(()=>URL.revokeObjectURL(u),3000);return img}
+function toJpeg(img,max,q){let w=img.naturalWidth,h=img.naturalHeight;const k=Math.min(1,max/Math.max(w,h));w=Math.max(1,Math.round(w*k));h=Math.max(1,Math.round(h*k));const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),'image/jpeg',q))}
+async function addPhotos(files){
+ const it=cur();if(!it)return;toast(`사진 ${files.length}장 저장 중…`);let n=0;
+ for(const f of files){try{const img=await blobImg(f);const blob=await toJpeg(img,1600,.8),thumb=await toJpeg(img,360,.7);const id='P'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await pPut({id,lid:it.id,blob,thumb,at:Date.now()});(it.photos=it.photos||[]).push(id);n++}catch(e){}}
+ touch(it);toast(n?`사진 ${n}장을 저장했어요`:'사진을 저장하지 못했어요');if(V.view==='detail'&&V.tab==='photo'&&cur()===it)render();else upd();
+}
+const photoName=(it,i)=>`매물${list().indexOf(it)+1}_${String(it.name||'').replace(/[^\p{L}\p{N} ]/gu,'').trim().slice(0,20)}_${i+1}.jpg`;
+let VW=null;
+function closeViewer(){if(VW){VW.m.remove();URL.revokeObjectURL(VW.u);VW=null}}
+async function viewPhoto(i){
+ const it=cur();if(!it)return;const ps=it.photos||[];if(!ps.length)return;i=(i+ps.length)%ps.length;
+ const r=await pGet(ps[i]).catch(()=>null);if(!r)return toast('사진을 불러오지 못했어요');
+ closeViewer();const u=URL.createObjectURL(r.blob),m=document.createElement('div');m.className='viewer';
+ m.innerHTML=`<img src="${u}" alt="사진 ${i+1}"><div class="vbar"><button data-v="prev" aria-label="이전">‹</button><span>${i+1} / ${ps.length}</span><button data-v="next" aria-label="다음">›</button><button data-v="share">공유</button><button data-v="del">삭제</button><button data-v="close">닫기</button></div>`;
+ m.addEventListener('click',e=>{const v=e.target.dataset.v;
+  if(v==='close')closeViewer();else if(v==='prev')viewPhoto(i-1);else if(v==='next')viewPhoto(i+1);
+  else if(v==='share'){const f=new File([r.blob],photoName(it,i),{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(e=>{if(!e||e.name!=='AbortError')downloadFiles([f])});else downloadFiles([f])}
+  else if(v==='del')modal('사진을 삭제할까요?','이 앱에서만 지워져요.',()=>{const k=it.photos.indexOf(r.id);if(k>-1)it.photos.splice(k,1);pDel(r.id).catch(()=>{});touch(it);closeViewer();render()})});
+ document.body.appendChild(m);VW={m,u};
+}
+async function downloadFiles(files){
+ const C=window.claude;
+ if(C&&C.use){let dl=null;try{dl=await C.use('downloads')}catch(e){}
+  if(!dl)return toast('여기서는 파일을 저장할 수 없어요');
+  for(const f of files){try{await dl.save({filename:f.name,data:f})}catch(e){if(e&&e.code==='declined')return;if(e&&e.code==='rate_limited'){await new Promise(r=>setTimeout(r,1500));try{await dl.save({filename:f.name,data:f})}catch(e2){}}}}
+  return}
+ legacyDownload(files)}
+function legacyDownload(files){files.forEach((f,i)=>setTimeout(()=>{const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000)},i*400))}
+function readySheet(files,title){
+ const mb=files.reduce((s,f)=>s+f.size,0)/1048576,m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p>파일 ${files.length}개 · ${mb.toFixed(1)}MB. "공유하기"에서 에어드롭이나 "이미지 저장"·"파일에 저장"을 고르세요.</p><div class="mb"><button data-x="dl">파일로 저장</button><button class="danger" style="background:var(--ink);border-color:var(--ink);color:var(--bg)" data-x="share">공유하기</button></div><button class="delb" data-x="no" style="color:var(--mute)">닫기</button></div>`;
+ m.addEventListener('click',e=>{const x=e.target.dataset.x;if(e.target===m||x==='no')m.remove();
+  else if(x==='share'){if(navigator.canShare&&navigator.canShare({files}))navigator.share({files}).catch(e=>{if(!e||e.name!=='AbortError')downloadFiles(files)});else downloadFiles(files)}
+  else if(x==='dl')downloadFiles(files)});
+ document.body.appendChild(m);
+}
+const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(blob)});
+async function toJSONP(){const items=list(),photos=[];for(const it of items)for(const id of it.photos||[]){const r=await pGet(id).catch(()=>null);if(r)photos.push({id,lid:r.lid,at:r.at,data:await b64(r.blob)})}return JSON.stringify({app:'roomcheck',version:2,exportedAt:new Date().toISOString(),items,photos})}
+
+/* ---------- 지도 (Leaflet + OpenStreetMap) ---------- */
+const SUWON=[37.2636,127.0286];let LP=null,MAPS=[];
+function leaflet(){if(window.L)return Promise.resolve(window.L);if(LP)return LP;LP=new Promise((res,rej)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);const s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=()=>window.L?res(window.L):rej();s.onerror=()=>{LP=null;s.remove();rej()};document.head.appendChild(s)});return LP}
+function killMaps(){MAPS.forEach(m=>{try{m.remove()}catch(e){}});MAPS=[]}
+function tiles(L,m){L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m)}
+const pinIcon=(L,n,c)=>L.divIcon({className:'pin '+c,html:`<b><span>${n}</span></b>`,iconSize:[32,32],iconAnchor:[16,34],popupAnchor:[0,-32]});
+async function initMapView(){
+ const el=$('#bigmap');if(!el)return;let L;
+ try{L=await leaflet()}catch(e){el.innerHTML='<div class="empty" style="margin:14px"><b>지도를 불러오지 못했어요</b>인터넷 연결을 확인한 뒤 다시 열어 주세요.</div>';return}
+ if(!document.body.contains(el)||V.view!=='map')return;
+ const m=L.map(el);MAPS.push(m);tiles(L,m);const pts=[];
+ list().forEach((it,i)=>{const la=num(it.lat),lo=num(it.lng);if(la==null||lo==null)return;pts.push([la,lo]);const vd=verdict(it);
+  L.marker([la,lo],{icon:pinIcon(L,i+1,vd.c)}).addTo(m).bindPopup(`<div class="pop"><b>${i+1}. ${esc(it.name)}</b><br>${esc(priceText(it))}<br><span class="bd ${vd.c}">${esc(vd.t)}</span><button class="ib2" data-open="${esc(it.id)}">매물 열기</button></div>`)});
+ m.on('popupopen',e=>{const b=e.popup.getElement().querySelector('[data-open]');if(b)b.addEventListener('click',()=>go({view:'detail',id:b.dataset.open,tab:'basic'}))});
+ if(pts.length>1)m.fitBounds(pts,{padding:[40,40],maxZoom:17});else if(pts.length)m.setView(pts[0],16);else m.setView(SUWON,13);
+}
+function locate(cb){
+ if(!navigator.geolocation)return toast('이 브라우저는 위치를 지원하지 않아요');
+ toast('현재 위치 찾는 중…');
+ navigator.geolocation.getCurrentPosition(p=>cb({lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy}),
+  e=>toast(e.code===1?'위치 권한이 꺼져 있어요. 설정 › 개인정보 보호 › 위치 서비스에서 사파리를 허용해 주세요':'현재 위치를 찾지 못했어요. "지도에서 고르기"를 써 주세요'),
+  {enableHighAccuracy:true,timeout:15000,maximumAge:0});
+}
+async function openPicker(){
+ const it=cur();if(!it)return;let L;
+ try{L=await leaflet()}catch(e){return toast('지도를 불러오지 못했어요. 인터넷 연결을 확인하세요')}
+ const o=document.createElement('div');o.className='picker';
+ o.innerHTML=`<form class="pk-top"><input type="text" id="pkq" placeholder="주소·건물명·동 이름 검색" value="${esc(it.addr||'')}"><button>검색</button></form><div class="pk-mw"><div class="pk-map"></div><div class="pk-tip">지도를 움직여 핀 끝을 집 위치에 맞춰 주세요</div><div class="cross pin"><b><span>${list().indexOf(it)+1}</span></b></div></div><div class="pk-bar"><button type="button" data-v="gps">현재 위치</button><button type="button" data-v="cancel">취소</button><button type="button" data-v="ok" class="pri">여기로 핀</button></div>`;
+ document.body.appendChild(o);
+ const m=L.map(o.querySelector('.pk-map'),{zoomControl:false});tiles(L,m);
+ const la=num(it.lat),lo=num(it.lng),other=list().filter(x=>x!==it&&num(x.lat)!=null).pop();
+ if(la!=null&&lo!=null)m.setView([la,lo],17);else if(other)m.setView([num(other.lat),num(other.lng)],15);else m.setView(SUWON,13);
+ const close=()=>{m.remove();o.remove()};
+ o.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const q=o.querySelector('#pkq').value.trim();if(!q)return;
+  try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=kr&accept-language=ko&q='+encodeURIComponent(q));const j=await r.json();
+   if(j&&j[0])m.setView([+j[0].lat,+j[0].lon],17);else toast('못 찾았어요. "영통동"처럼 동 이름으로 찾은 뒤 지도를 움직여 맞춰 주세요')}catch(e){toast('검색에 실패했어요')}});
+ o.addEventListener('click',e=>{const v=e.target.dataset.v;
+  if(v==='cancel')close();
+  else if(v==='gps')locate(p=>m.setView([p.lat,p.lng],18));
+  else if(v==='ok'){const c=m.getCenter();it.lat=+c.lat.toFixed(6);it.lng=+c.lng.toFixed(6);touch(it);close();upd();toast('핀을 저장했어요')}});
+}
+
+/* ---------- 클라우드 백업 (개인 저장공간) ---------- */
+let DB=null,UID=null;const pending=new Set(),inflight=new Set(),again=new Set();let pt;
+function queuePush(id){pending.add(id);if(!DB)return;clearTimeout(pt);pt=setTimeout(flush,1200)}
+function flush(){if(!DB)return;for(const id of [...pending]){pending.delete(id);pushOne(id)}}
+async function pushOne(id){
+ if(inflight.has(id)){again.add(id);return}
+ inflight.add(id);
+ try{const it=S.items[id];if(it){await DB.collection('data/users/'+UID).doc(id).set(JSON.parse(JSON.stringify(it)));cloud='on';const d=new Date();cloudAt=`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')} 백업`;status()}}
+ catch(e){cloud='err';status();if(e&&e.code==='unavailable'){again.add(id)}}
+ finally{inflight.delete(id);if(again.has(id)){again.delete(id);setTimeout(()=>pushOne(id),e_delay())}}
+}
+const e_delay=()=>1500+Math.random()*1500;
+async function initCloud(){
+ const C=window.claude;if(!C||!C.use){cloud='off';status();return}
+ const to=setTimeout(()=>{if(cloud==='wait'){cloud='off';status()}},10000);
+ try{
+  const [db,user]=await Promise.all([C.use('db'),C.use('user')]);
+  if(!db||!user){clearTimeout(to);cloud='off';status();return}
+  const id=await user.id();if(!id){clearTimeout(to);cloud='off';status();return}
+  const snap=await db.collection('data/users/'+id).get();
+  clearTimeout(to);DB=db;UID=id;
+  const seen=new Set();let changed=false;
+  for(const d of snap.docs){const x=d.data();if(!x||!x.id)continue;seen.add(x.id);const l=S.items[x.id];
+   if(!l||(x.updatedAt||0)>(l.updatedAt||0)){S.items[x.id]=JSON.parse(JSON.stringify(x));changed=true}
+   else if((l.updatedAt||0)>(x.updatedAt||0))pending.add(x.id)}
+  for(const k of Object.keys(S.items))if(!seen.has(k))pending.add(k);
+  cloud='on';
+  if(changed){saveLocal();const ae=document.activeElement;if(!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))render()}else status();
+  flush();
+ }catch(e){clearTimeout(to);cloud='err';status()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
+
+/* ---------- 시작 ---------- */
+function start(d){if(d&&d.view){V=Object.assign(V,d)}render();initCloud()}
+window.claude?.hot?.snapshot?.(()=>({view:V.view,id:V.id,tab:V.tab}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
